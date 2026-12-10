@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $m,n$, define the box polynomial (Definition 2.1) by\n$$\nB_{m,n}(x)=\\sum_{n\\ge\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0}\\prod_{j=1}^m(x+\\lambda_j),\n$$\nwhere the sum ranges over all weakly decreasing lists of $m$ integers from $0$ through $n$. The empty list contributes $1$.",
+      "id": "box-polynomial",
+      "lean_fragment": "noncomputable def l4hBoxPolynomial (m n : ℕ) : Polynomial ℂ := by\n  classical\n  exact (Finset.univ.filter (fun parts : Fin m → Fin (n + 1) => Antitone parts)).sum\n    (fun parts => ∏ i : Fin m, (Polynomial.X + Polynomial.C ((parts i).val : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $C>0$ such that for every pair of positive integers $m,n$ and every $z\\in\\mathbb C$ with $B_{m,n}(z)=0$, one has",
+      "id": "uniform-root-quantifiers",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n    ∀ (m n : ℕ), 0 < m → 0 < n → ∀ z : ℂ,\n      (l4hBoxPolynomial m n).eval z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one has\n$$\n|\\operatorname{Im}z|\\le C m\\sqrt n?\n$$",
+      "id": "absolute-imaginary-bound",
+      "lean_fragment": "|z.im| ≤ C * (m : ℝ) * Real.sqrt (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $C$ is required for all positive $m,n$ and all complex roots. Definition 2.1 also covers zero indices. Since $B_{0,n}=1$ and $B_{m,0}=x^m$, those cases satisfy the bound automatically.",
+      "id": "zero-index-cases",
+      "lean_fragment": "∀ (m n : ℕ), 0 < m → 0 < n → ∀ z : ℂ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d13f767c155da5eeb3e81c2d536d62c8afb6b6f1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the source partition sum over all nonnegative indices. It states a single positive real constant bounding the absolute imaginary part of every root for all positive indices. Proposition 2.4 covers the zero-index cases by the initial polynomials.",
+      "credit": "Richard Ehrenborg, Alex Happ, Dustin Hedmark and Cyrus Hettle state Conjecture 9.7 in arXiv:1708.09804v1. The fixed TrureTuring dossier also records Hedmark’s dissertation Conjecture 3.3.8 as an earlier appearance and reports a complete standalone Lean proof with a separate written argument.",
+      "motivation": "Theorem 7.6 bounds the absolute imaginary part by $mn/\\pi$. In Conjecture 9.7 the numerical data lead the authors to ask for a bound of order $m\\sqrt n$ with a constant uniform in both indices.",
+      "statement": "For nonnegative integers $m,n$, define the box polynomial (Definition 2.1) by\n$$\nB_{m,n}(x)=\\sum_{n\\ge\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0}\\prod_{j=1}^m(x+\\lambda_j),\n$$\nwhere the sum ranges over all weakly decreasing lists of $m$ integers from $0$ through $n$. The empty list contributes $1$.\n\nConjecture 9.7 asks for a bound of order $O(m\\sqrt n)$ on the imaginary parts of its complex roots. Does there exist a real constant $C>0$ such that for every pair of positive integers $m,n$ and every $z\\in\\mathbb C$ with $B_{m,n}(z)=0$, one has\n$$\n|\\operatorname{Im}z|\\le C m\\sqrt n?\n$$",
+      "title": "Ehrenborg–Happ–Hedmark–Hettle Conjecture 9.7 on box-polynomial root bounds"
+    },
+    "zh": {
+      "contribution": "Lean 以原文的分拆和定义所有非负下标的盒多项式，并询问是否存在同一个正实常数，使所给虚部绝对值上界对所有正下标和所有复根成立。命题 2.4 的初始值涵盖零下标。",
+      "credit": "Richard Ehrenborg、Alex Happ、Dustin Hedmark 与 Cyrus Hettle 在 arXiv:1708.09804v1 中陈述猜想 9.7。固定的 TrureTuring 档案另记载 Hedmark 学位论文中的较早同题猜想 3.3.8，以及独立 Lean 完整证明和书面论证。",
+      "motivation": "定理 7.6 已将根虚部的绝对值界在 $mn/\\pi$ 以内。论文据计算结果在猜想 9.7 提出量级为 $m\\sqrt n$ 的界，要求常数对两个下标统一。",
+      "statement": "对非负整数 $m,n$，按定义 2.1 定义盒多项式\n$$\nB_{m,n}(x)=\\sum_{n\\ge\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0}\\prod_{j=1}^m(x+\\lambda_j),\n$$\n其中求和遍历所有由 $0$ 至 $n$ 的整数构成的长度为 $m$ 的弱递减序列。空序列贡献 $1$。\n\n猜想 9.7 要求其复根虚部满足 $O(m\\sqrt n)$ 阶的界。是否存在一个实常数 $C>0$，使任意正整数 $m,n$ 及任意满足 $B_{m,n}(z)=0$ 的 $z\\in\\mathbb C$ 均有\n$$\n|\\operatorname{Im}z|\\le C m\\sqrt n?\n$$",
+      "title": "Ehrenborg–Happ–Hedmark–Hettle 猜想 9.7：盒多项式的根界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084918-CD10-EhrenborgHappHedmarkHettleBoxPolynomialRootBound",
+  "review_scope": {
+    "boundary_cases": "Proposition 2.4 gives B_{0,n}=1 and B_{m,0}=x^m. The first polynomial has no root. In the second case with positive m, the sole root z=0 has imaginary part zero and the proposed bound is zero.",
+    "correspondence": {
+      "conclusion": "For every complex root z, the absolute value of its imaginary coordinate is at most C times m times the nonnegative real square root of n.",
+      "correspondence": "Lean’s finite index i corresponds to the source index j=i+1. The natural part values enter as complex polynomial coefficients. Zero evaluation yields the root assumption and z.im yields the imaginary coordinate.",
+      "definitions": "An antitone function from Fin m to Fin (n+1) is a weakly decreasing list of exactly m parts with values from 0 through n. The finite sum multiplies one linear factor X + λⱼ per position in each list.",
+      "hypotheses": "The constant is a positive real chosen once. The natural indices are both positive in the root assertion, and each complex number is tested by evaluation of the polynomial at zero value.",
+      "reviewer": "site-review-5gCKusYzzj-zkDan9YnoDgukPMEOXSf1kyl3Y2i7M1o",
+      "scope": "The target asks for the full two-parameter growth estimate for the original polynomial, with no optimal-constant requirement. The proof workspace supports either a proof of this assertion or a disproof of it.",
+      "source_statement": "The fixed arXiv preprint 1708.09804v1, Conjecture 9.7 on p. 22, asks for a bound of order m√n for the imaginary parts of the roots of the box polynomial in Definition 2.1 on p. 2."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its proposition uses finite sums and products, the order on Fin, polynomial evaluation, complex imaginary part, real absolute value and real square root.",
+    "domains": "The defining indices belong to ℕ, the polynomial coefficients and root variable belong to ℂ, and the bound is an inequality of real numbers. The parts take integer values from 0 through n inclusive.",
+    "nonvacuity": "At m=n=1 the defining sum gives 2x+1, with complex root −1/2. The contributing finite list family is nonempty for every allowed pair because it includes the all-zero list.",
+    "preparer": "site-publication-d13f767c155da5eeb3e81c2d536d62c8afb6b6f1",
+    "reviewer": "site-review-5gCKusYzzj-zkDan9YnoDgukPMEOXSf1kyl3Y2i7M1o",
+    "source_sha256": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef",
+    "target_digest": "101bfc71a29bb259f907a57d8805c68c6832206ba8652d139c501b82be31d1c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard Ehrenborg",
+      "Alex Happ",
+      "Dustin Hedmark",
+      "Cyrus Hettle"
+    ],
+    "locator": "§9, Conjecture 9.7, printed and PDF p. 22. Definition 2.1, p. 2, defines the box polynomial.",
+    "path": "README.md",
+    "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle give the absolute ordinate bound mn/π in Theorem 7.6. The frozen TrureTuring dossier gives the stronger squared estimate nm(m−1)/24 for every root, hence the conjectured scale with C = 1/√24. It reports the complete standalone Lean result BoxRoot.partition_conjecture_9_7 and also records a specialization of the 2015 finite free convolution theorem of Marcus, Spielman and Srivastava yielding the uniform scale. The dossier records Hedmark’s 2017 dissertation, Conjecture 3.3.8, p. 62, as an earlier appearance.",
+    "revision": "d13f767c155da5eeb3e81c2d536d62c8afb6b6f1",
+    "sha256": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef"
+  },
+  "source_digest": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef",
+  "sources": {
+    "README.md": {
+      "sha256": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def l4hBoxPolynomial (m n : ℕ) : Polynomial ℂ := by\n  classical\n  exact (Finset.univ.filter (fun parts : Fin m → Fin (n + 1) => Antitone parts)).sum\n    (fun parts => ∏ i : Fin m, (Polynomial.X + Polynomial.C ((parts i).val : ℂ)))\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (m n : ℕ), 0 < m → 0 < n → ∀ z : ℂ,\n      (l4hBoxPolynomial m n).eval z = 0 →\n      |z.im| ≤ C * (m : ℝ) * Real.sqrt (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "101bfc71a29bb259f907a57d8805c68c6832206ba8652d139c501b82be31d1c2"
+  },
+  "target_id": "proposition"
+}
