@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the empty finite domain admits a unique function and the empty product is one. At n=0 the unique list of zero parts contributes x^m.",
+      "clause": "box-polynomial",
+      "conclusion": "The summand is the product of x plus the part at every position and the sum runs over exactly the lists in Definition 2.1.",
+      "definitions": "Taking the values of an antitone function on Fin m gives the weakly decreasing list of parts. Every integer between 0 and n is represented in Fin (n+1).",
+      "dependencies": "The definition uses the finite function space, an Antitone filter and the Mathlib polynomial operations X and C with complex coefficients.",
+      "hypotheses": "The part bounds follow from the finite codomain and the partition order follows from Antitone. The definition has no positivity guard on m or n.",
+      "nonvacuity": "For every m and n the all-zero list is allowed. With m=n=1 the two lists of length one give the terms x and x+1.",
+      "quantifiers": "The definition covers every pair of natural numbers m and n, and each allowed list of m parts contributes one summand.",
+      "scope_and_credit": "The partition sum is Definition 2.1 on p. 2 of the fixed preprint by Ehrenborg, Happ, Hedmark and Hettle. Its coefficients are interpreted over the complex numbers for the root question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive guards omit only the two coordinate axes, which give the constant polynomial one or a power of x by Proposition 2.4.",
+      "clause": "uniform-root-quantifiers",
+      "conclusion": "For each pair of positive indices, every complex root must satisfy the estimate with the globally chosen witness C.",
+      "definitions": "Complex polynomial evaluation at z having value zero is exactly the root condition for the partition polynomial.",
+      "dependencies": "The universal assertion depends on the definition of l4hBoxPolynomial and uses evaluation in Polynomial ℂ and real order for positivity.",
+      "hypotheses": "The indices are natural numbers with both m and n strictly positive. The only condition on z is that evaluation of the defined polynomial at z vanishes.",
+      "nonvacuity": "The pair m=n=1 passes both guards and z=−1/2 is a root of 2x+1, so the root implication applies to actual inputs.",
+      "quantifiers": "The existential quantifier for the positive real C precedes both universal index quantifiers and the universal complex root variable. One witness must work for all of them.",
+      "scope_and_credit": "The frozen conjecture uses the two-index uniform big-O interpretation of Conjecture 9.7 on p. 22. It imposes no fixed-degree restriction or extra constraint on the roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A real root gives left side zero. The extension to n=0 gives right side zero and all roots of x^m lie at zero when m is positive.",
+      "clause": "absolute-imaginary-bound",
+      "conclusion": "The relation is ≤ and the scale is linear in m and proportional to the square root of n. Absolute value supplies both sides of the imaginary-coordinate bound.",
+      "definitions": "The absolute value of z.im in Lean is |Im z|. The coercions of m and n and Real.sqrt place both sides of the comparison in the real numbers.",
+      "dependencies": "The expression uses Complex.im, real absolute value, multiplication and square root. The real-axis symmetry of roots follows from the real coefficients of the same partition polynomial.",
+      "hypotheses": "The term C * m * Real.sqrt n is evaluated with C positive and n a positive natural number. The left side is evaluated only under the complex root hypothesis.",
+      "nonvacuity": "Example 7.3 on p. 16 displays B_{m,1} roots on the vertical line. In degree two its nonreal roots give nonzero imaginary coordinates.",
+      "quantifiers": "The inequality is inside the universal quantifiers for both positive indices and the subsequent quantifier for every complex root.",
+      "scope_and_credit": "Conjecture 9.7 on p. 22 concerns the imaginary coordinate. Theorem 7.6 on p. 17 gives the earlier two-sided bound of order mn.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=n=0 the same empty-product convention gives the constant polynomial one, so the two initial conditions agree.",
+      "clause": "zero-index-cases",
+      "conclusion": "Both axes satisfy the extension of the same inequality for every positive constant. The only applicable root case has zero on both sides.",
+      "definitions": "The empty list yields the constant polynomial one. When n is zero, all m parts are zero so the product is the monomial x^m.",
+      "dependencies": "The correspondence follows from the finite definition in Lean and the two initial values given in Proposition 2.4 of the source.",
+      "hypotheses": "If m=0 there is no complex root to test. If n=0 and m is positive, a root of x^m is necessarily zero.",
+      "nonvacuity": "Positive pairs remain available, for example m=n=1. Moreover, the excluded case m=1 and n=0 has the root z=0 and satisfies the bound with equality.",
+      "quantifiers": "The definition accepts all natural m and n. The positivity guards in the quantified target restrict the estimate to the remaining pairs after the axes are accounted for.",
+      "scope_and_credit": "Proposition 2.4 on p. 3 states both zero-index values. Their use explains the positive guards without narrowing the conjecture’s mathematical scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a1b078135844a8003fc3f065ecf8c4d5a1cf8a4d7bd409b3eca2fc188b5eab5",
+  "repository": "lean4human/L4H-20261210-084918-CD10-EhrenborgHappHedmarkHettleBoxPolynomialRootBound",
+  "reviewer_operation": "site-review-5gCKusYzzj-zkDan9YnoDgukPMEOXSf1kyl3Y2i7M1o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean together capture Definition 2.1 and the entire conjecture on p. 22 of arXiv:1708.09804v1. The definition matches every term of the partition sum, and the root assertion accounts for the single uniform real constant, both positive natural indices, every complex root, and the two-sided bound expressed by absolute value. Proposition 2.4 accounts for both zero-index cases. The source fixes no numerical constant and asks for no sharpness, equality classification, or prescribed real part. Section 9 gives the other questions and the matrix conjecture separate scopes.",
+  "source_digest": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef",
+  "target_id": "proposition"
+}
