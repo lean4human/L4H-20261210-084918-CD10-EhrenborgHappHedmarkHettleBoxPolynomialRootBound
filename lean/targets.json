@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084918-CD10-EhrenborgHappHedmarkHettleBoxPolynomialRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers $m,n$, define the box polynomial (Definition 2.1) by\n$$\nB_{m,n}(x)=\\sum_{n\\ge\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0}\\prod_{j=1}^m(x+\\lambda_j),\n$$\nwhere the sum ranges over all weakly decreasing lists of $m$ integers from $0$ through $n$. The empty list contributes $1$.\n\nConjecture 9.7 asks for a bound of order $O(m\\sqrt n)$ on the imaginary parts of its complex roots. Does there exist a real constant $C>0$ such that for every pair of positive integers $m,n$ and every $z\\in\\mathbb C$ with $B_{m,n}(z)=0$, one has\n$$\n|\\operatorname{Im}z|\\le C m\\sqrt n?\n$$",
+          "title": "Ehrenborg–Happ–Hedmark–Hettle Conjecture 9.7 on box-polynomial root bounds",
+          "value": "The assertion bounds root ordinates uniformly in both the degree and the box width. It strengthens the paper’s bound of order mn."
+        },
+        "zh": {
+          "statement": "对非负整数 $m,n$，按定义 2.1 定义盒多项式\n$$\nB_{m,n}(x)=\\sum_{n\\ge\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0}\\prod_{j=1}^m(x+\\lambda_j),\n$$\n其中求和遍历所有由 $0$ 至 $n$ 的整数构成的长度为 $m$ 的弱递减序列。空序列贡献 $1$。\n\n猜想 9.7 要求其复根虚部满足 $O(m\\sqrt n)$ 阶的界。是否存在一个实常数 $C>0$，使任意正整数 $m,n$ 及任意满足 $B_{m,n}(z)=0$ 的 $z\\in\\mathbb C$ 均有\n$$\n|\\operatorname{Im}z|\\le C m\\sqrt n?\n$$",
+          "title": "Ehrenborg–Happ–Hedmark–Hettle 猜想 9.7：盒多项式的根界",
+          "value": "该命题对多项式次数和盒宽同时变化时的根虚部给出统一估计，将原文 mn 阶的界加以加强。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard Ehrenborg",
+          "Alex Happ",
+          "Dustin Hedmark",
+          "Cyrus Hettle"
+        ],
+        "locator": "§9, Conjecture 9.7, printed and PDF p. 22. Definition 2.1, p. 2, defines the box polynomial.",
+        "path": "README.md",
+        "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle give the absolute ordinate bound mn/π in Theorem 7.6. The frozen TrureTuring dossier gives the stronger squared estimate nm(m−1)/24 for every root, hence the conjectured scale with C = 1/√24. It reports the complete standalone Lean result BoxRoot.partition_conjecture_9_7 and also records a specialization of the 2015 finite free convolution theorem of Marcus, Spielman and Srivastava yielding the uniform scale. The dossier records Hedmark’s 2017 dissertation, Conjecture 3.3.8, p. 62, as an earlier appearance.",
+        "revision": "d13f767c155da5eeb3e81c2d536d62c8afb6b6f1",
+        "sha256": "f1c4eaa34bc724f244271e333d638d066a6ce5e799ea0048c1ebeff792544bef"
+      },
+      "state": "preparing",
+      "target_digest": "101bfc71a29bb259f907a57d8805c68c6832206ba8652d139c501b82be31d1c2"
+    }
+  }
 }
